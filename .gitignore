@@ -131,6 +131,8 @@ _modules/*
 # Arsip unggahan ke hosting memuat .env atau seluruh folder unggahan.
 *.zip
 *.sql
+# Struktur tabel tanpa data, dipakai untuk instalasi baru.
+!app/Database/schema.sql
 
 # Dokumen dan foto milik warga; hanya folder dan .htaccess yang ikut.
 public/uploads/letters/*
