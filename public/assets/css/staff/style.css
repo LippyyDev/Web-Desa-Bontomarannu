@@ -1,0 +1,50 @@
+/* ============================================================
+   Staff CSS — Entry Point
+   Import semua file partial CSS di bawah ini.
+   Jangan tambahkan style langsung di sini.
+   ============================================================ */
+
+/* 1. Base: font, body, layout wrappers */
+@import url("base.css");
+
+/* 2. Cards: general card, stat-card, perangkat card */
+@import url("card.css");
+
+/* 3. Gallery: gallery card & image */
+@import url("gallery.css");
+
+/* 4. Buttons: semua varian btn */
+@import url("button.css");
+
+/* 5. Forms: form-control, select, label, input-group, badge */
+@import url("form.css");
+
+/* 6. Tables: table, table-responsive, DataTables scroll */
+@import url("table.css");
+
+/* 7. Pagination: Bootstrap + DataTables + custom pagination */
+@import url("pagination.css");
+
+/* 8. Page Header: header container & icon variants */
+@import url("page-header.css");
+
+/* 9. Alerts: success, danger, info */
+@import url("alert.css");
+
+/* 10. Profile: profile photo & overlay */
+@import url("profile.css");
+
+/* 11. List: list-group item styling */
+@import url("list.css");
+
+/* 12. Letter: letter card mobile view */
+@import url("letter.css");
+
+/* 13. Search: search containers (gallery, news, dll) */
+@import url("search.css");
+
+/* 14. Template: template section (surat/dokumen) */
+@import url("template.css");
+
+/* 15. Responsive: semua @media queries */
+@import url("responsive.css");

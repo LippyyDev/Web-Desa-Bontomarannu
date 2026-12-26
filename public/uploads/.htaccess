@@ -1,0 +1,5 @@
+# Folder unggahan hanya berisi berkas statis. Berkas skrip tidak boleh dijalankan
+# maupun diunduh, sekalipun entah bagaimana berhasil masuk ke sini.
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|phps|pht|cgi|pl|py|sh)(\.|$)">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,3 @@
+# Lampiran surat berisi dokumen warga: tidak boleh diakses langsung.
+# File dikirim lewat /user/surat/lampiran/{id} atau /staff/surat/lampiran/{id} setelah cek login.
+Require all denied
