@@ -11,6 +11,12 @@ Options -Indexes
 	Options +FollowSymlinks
 	RewriteEngine On
 
+	# Paksa HTTPS di situs asli saja (laptop dan localhost tidak terpengaruh).
+	RewriteCond %{HTTPS} !=on
+	RewriteCond %{HTTP_HOST} ^(www\.)?desabontomarannu\.my\.id$ [NC]
+	RewriteCond %{REQUEST_URI} !\.well-known/
+	RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
 	# Lampiran surat hanya dikirim lewat controller yang memeriksa login (ProtectedController::sendAttachment).
 	RewriteRule ^uploads/(letters|replies)(/|$) - [F,NC]
 
