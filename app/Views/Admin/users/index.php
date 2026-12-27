@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const id       = this.getAttribute('data-id');
                 const username = this.getAttribute('data-username');
                 showConfirm(
-                    `Hapus akun "${username}"? Tindakan ini tidak dapat dibatalkan.`,
+                    `Hapus akun "${username}"? Surat dan toko UMKM miliknya ikut terhapus. Tindakan ini tidak dapat dibatalkan.`,
                     'Hapus Akun', 'Ya, Hapus'
                 ).then(confirmed => {
                     if (confirmed) postTo(`<?= base_url('/admin/akun/') ?>${id}/hapus`);

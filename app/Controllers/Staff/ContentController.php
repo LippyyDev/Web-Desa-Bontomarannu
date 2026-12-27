@@ -14,6 +14,7 @@ use App\Models\PerangkatDesaModel;
 use App\Models\InventarisDesaModel;
 use App\Models\PengumumanModel;
 use App\Models\PengaduanModel;
+use App\Models\NotificationModel;
 
 class ContentController extends ProtectedController
 {
@@ -204,7 +205,7 @@ class ContentController extends ProtectedController
                 'id'            => $album['id'],
                 'nama_album'    => $album['nama_album'],
                 'deskripsi'     => $album['deskripsi'] ?? '',
-                'tanggal_waktu' => date('d M Y', strtotime($album['tanggal_waktu'])),
+                'tanggal_waktu' => tanggal_indo('d M Y', strtotime($album['tanggal_waktu'])),
                 'thumbnail'     => $album['thumbnail'] ? base_url($album['thumbnail']) : null,
             ];
         }
@@ -454,6 +455,7 @@ class ContentController extends ProtectedController
                     @unlink($file);
                 }
             }
+            hapus_berkas_upload($album['thumbnail'] ?? null);
             $mediaModel->where('album_id', $id)->delete();
             $albumModel->delete($id);
         }
@@ -601,8 +603,8 @@ class ContentController extends ProtectedController
             $data[] = [
                 'id'            => $item['id'],
                 'judul'         => $item['judul'],
-                'isi'           => strip_tags($item['isi']),
-                'tanggal_waktu' => date('d M Y', strtotime($item['tanggal_waktu'])),
+                'isi'           => teks_polos($item['isi']),
+                'tanggal_waktu' => tanggal_indo('d M Y', strtotime($item['tanggal_waktu'])),
                 'thumbnail'     => $item['thumbnail'] ? base_url($item['thumbnail']) : null,
             ];
         }
@@ -812,6 +814,7 @@ class ContentController extends ProtectedController
                     }
                 }
             }
+            hapus_berkas_upload($news['thumbnail'] ?? null);
             $mediaModel->where('news_id', $id)->delete();
             $newsModel->delete($id);
         }
@@ -1193,7 +1196,7 @@ class ContentController extends ProtectedController
                 'total'       => $item['total'],
                 'status'      => $item['status'],
                 'foto_url'    => !empty($item['foto']) ? base_url($item['foto']) : null,
-                'created_at'  => date('d M Y', strtotime($item['created_at'])),
+                'created_at'  => tanggal_indo('d M Y', strtotime($item['created_at'])),
             ];
         }
 
@@ -1381,8 +1384,8 @@ class ContentController extends ProtectedController
             $data[] = [
                 'id'            => $item['id'],
                 'judul'         => $item['judul'],
-                'isi'           => strip_tags($item['isi'] ?? ''),
-                'tanggal_waktu' => date('d M Y', strtotime($item['created_at'])),
+                'isi'           => teks_polos($item['isi'] ?? ''),
+                'tanggal_waktu' => tanggal_indo('d M Y', strtotime($item['created_at'])),
                 'thumbnail'     => !empty($item['thumbnail']) ? base_url($item['thumbnail']) : null,
             ];
         }
@@ -1652,7 +1655,7 @@ class ContentController extends ProtectedController
                              ->getResultArray();
 
         foreach ($pengaduan as &$item) {
-            $item['tanggal_waktu'] = date('d M Y H:i', strtotime($item['created_at']));
+            $item['tanggal_waktu'] = tanggal_indo('d M Y H:i', strtotime($item['created_at']));
         }
 
         return $this->response->setJSON([
@@ -1682,6 +1685,8 @@ class ContentController extends ProtectedController
                 }
             }
 
+            // Notifikasi pengaduan ini ikut dihapus agar tidak menunjuk ke data yang sudah tidak ada
+            (new NotificationModel())->where('related_pengaduan_id', $id)->delete();
             $pengaduanModel->delete($id);
         }
 

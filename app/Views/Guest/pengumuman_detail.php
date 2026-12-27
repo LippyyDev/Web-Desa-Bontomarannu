@@ -44,7 +44,7 @@
                 <div class="d-flex align-items-center gap-3 text-muted mb-4 pb-3 border-bottom">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-calendar-event text-success"></i>
-                        <span><?= date('d F Y', strtotime($item['created_at'])) ?></span>
+                        <span><?= tanggal_indo('d F Y', strtotime($item['created_at'])) ?></span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-person-circle text-success"></i>
@@ -97,7 +97,7 @@
                             <div class="pengumuman-card">
                                 <div class="pengumuman-img-wrapper">
                                     <div class="pengumuman-date-pill">
-                                        <i class="bi bi-calendar-event"></i> <?= date('d M Y', strtotime($other['created_at'])) ?>
+                                        <i class="bi bi-calendar-event"></i> <?= tanggal_indo('d M Y', strtotime($other['created_at'])) ?>
                                     </div>
                                     <?php if (!empty($other['thumbnail'])): ?>
                                         <img src="<?= esc(base_url($other['thumbnail'])) ?>" alt="<?= esc($other['judul']) ?>" onerror="this.onerror=null; this.outerHTML='<div class=\'pengumuman-placeholder\'><i class=\'bi bi-megaphone\'></i></div>';">

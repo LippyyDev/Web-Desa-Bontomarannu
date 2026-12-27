@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', function() {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             const href = this.getAttribute('href');
-            showConfirm('Apakah Anda yakin ingin menghapus akun ini secara permanen?', 'Hapus Akun', 'Ya, Hapus').then((confirmed) => {
+            showConfirm('Apakah Anda yakin ingin menghapus akun ini secara permanen? Surat dan toko UMKM miliknya ikut terhapus.', 'Hapus Akun', 'Ya, Hapus').then((confirmed) => {
                 if (confirmed) {
                     postTo(href);
                 }

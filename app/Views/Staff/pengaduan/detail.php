@@ -28,7 +28,7 @@
         <div class="row gy-3 mb-4">
             <div class="col-md-6">
                 <div class="small text-muted mb-1">Tanggal</div>
-                <div class="fw-semibold text-dark"><?= date('d F Y, H:i', strtotime($pengaduan['created_at'])) ?> WITA</div>
+                <div class="fw-semibold text-dark"><?= tanggal_indo('d F Y, H:i', strtotime($pengaduan['created_at'])) ?> WITA</div>
             </div>
             <div class="col-md-6">
                 <div class="small text-muted mb-1">Nama</div>

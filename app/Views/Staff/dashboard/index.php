@@ -52,7 +52,7 @@ else { $greeting = 'Selamat malam'; }
         <h2 class="fw-bold text-dark mb-0" style="font-size: 2.2rem; letter-spacing: -0.5px;">
             <?= $greeting ?>, <span style="color: #15803d;"><?= esc($userName) ?></span>
         </h2>
-        <div class="text-muted mt-2">Ringkasan aktivitas dan data desa terkini. Hari ini <?= date('l, d F Y') ?></div>
+        <div class="text-muted mt-2">Ringkasan aktivitas dan data desa terkini. Hari ini <?= tanggal_indo('l, d F Y') ?></div>
     </div>
 </div>
 
@@ -164,7 +164,7 @@ else { $greeting = 'Selamat malam'; }
                             };
                             ?>
                             <span class="badge <?= $badgeCls ?> mb-1"><?= esc($letter['status']) ?></span>
-                            <div class="small text-muted" style="font-size: 0.7rem;"><?= date('d M Y H:i', strtotime($letter['created_at'])) ?> WITA</div>
+                            <div class="small text-muted" style="font-size: 0.7rem;"><?= tanggal_indo('d M Y H:i', strtotime($letter['created_at'])) ?> WITA</div>
                         </div>
                     </a>
                 <?php endforeach; ?>
@@ -212,7 +212,7 @@ else { $greeting = 'Selamat malam'; }
                             };
                             ?>
                             <span class="badge <?= $pBadge ?> mb-1"><?= esc($pLabel) ?></span>
-                            <div class="small text-muted" style="font-size: 0.7rem;"><?= date('d M Y', strtotime($p['created_at'])) ?></div>
+                            <div class="small text-muted" style="font-size: 0.7rem;"><?= tanggal_indo('d M Y', strtotime($p['created_at'])) ?></div>
                         </div>
                     </div>
                 <?php endforeach; ?>

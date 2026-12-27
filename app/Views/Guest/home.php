@@ -193,7 +193,7 @@ $heroImages = [
                         <div class="pengumuman-card h-100">
                             <div class="pengumuman-img-wrapper">
                                 <div class="pengumuman-date-pill">
-                                    <i class="bi bi-calendar-event"></i> <?= date('d M Y', strtotime($item['created_at'])) ?>
+                                    <i class="bi bi-calendar-event"></i> <?= tanggal_indo('d M Y', strtotime($item['created_at'])) ?>
                                 </div>
                                 <?php if (!empty($item['thumbnail'])): ?>
                                     <img src="<?= base_url($item['thumbnail']) ?>" alt="<?= esc($item['judul']) ?>" loading="lazy" decoding="async">
@@ -203,7 +203,7 @@ $heroImages = [
                             </div>
                             <div class="pengumuman-card-body">
                                 <h5 class="pengumuman-title"><?= esc($item['judul']) ?></h5>
-                                <p class="pengumuman-excerpt"><?= esc(word_limiter(strip_tags($item['isi']), 12, '...')) ?></p>
+                                <p class="pengumuman-excerpt"><?= esc(word_limiter(teks_polos($item['isi']), 12, '...')) ?></p>
                                 <div class="pengumuman-footer">
                                     <a href="<?= base_url('/pengumuman') ?>" class="pengumuman-action text-success stretched-link text-decoration-none px-0">
                                         Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i>
@@ -247,10 +247,10 @@ $heroImages = [
                         <div class="berita-main-body">
                             <div class="berita-meta">
                                 <span class="category">BERITA DESA</span>
-                                <span class="date"><i class="bi bi-dot"></i> <?= date('d M Y', strtotime($mainNews['tanggal_waktu'])) ?></span>
+                                <span class="date"><i class="bi bi-dot"></i> <?= tanggal_indo('d M Y', strtotime($mainNews['tanggal_waktu'])) ?></span>
                             </div>
                             <h3 class="berita-main-title"><?= esc($mainNews['judul']) ?></h3>
-                            <p class="berita-main-excerpt"><?= esc(character_limiter(strip_tags($mainNews['isi']), 150, '...')) ?></p>
+                            <p class="berita-main-excerpt"><?= esc(character_limiter(teks_polos($mainNews['isi']), 150, '...')) ?></p>
                         </div>
                     </a>
                 </div>
@@ -271,7 +271,7 @@ $heroImages = [
                                 <div class="berita-small-body">
                                     <div class="berita-meta">
                                         <span class="category">BERITA DESA</span>
-                                        <span class="date"><i class="bi bi-dot"></i> <?= date('d M Y', strtotime($item['tanggal_waktu'])) ?></span>
+                                        <span class="date"><i class="bi bi-dot"></i> <?= tanggal_indo('d M Y', strtotime($item['tanggal_waktu'])) ?></span>
                                     </div>
                                     <h4 class="berita-small-title"><?= esc(character_limiter($item['judul'], 60, '...')) ?></h4>
                                 </div>

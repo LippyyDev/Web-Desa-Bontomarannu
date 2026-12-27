@@ -63,7 +63,7 @@
                 <div class="d-flex align-items-center gap-3 text-muted mb-4 pb-3 border-bottom">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-calendar-event text-success"></i>
-                        <span><?= date('d F Y', strtotime($item['tanggal_waktu'])) ?></span>
+                        <span><?= tanggal_indo('d F Y', strtotime($item['tanggal_waktu'])) ?></span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-person-circle text-success"></i>
@@ -122,7 +122,7 @@
                             <div class="news-card">
                                 <div class="news-img-wrapper">
                                     <div class="news-date-pill">
-                                        <i class="bi bi-calendar-event"></i> <?= date('d M Y', strtotime($other['tanggal_waktu'])) ?>
+                                        <i class="bi bi-calendar-event"></i> <?= tanggal_indo('d M Y', strtotime($other['tanggal_waktu'])) ?>
                                     </div>
                                     <?php if (!empty($other['thumbnail'])): ?>
                                         <img src="<?= esc(base_url($other['thumbnail'])) ?>" alt="<?= esc($other['judul']) ?>" onerror="this.onerror=null; this.outerHTML='<div class=\'news-placeholder\'><i class=\'bi bi-newspaper\'></i></div>';">

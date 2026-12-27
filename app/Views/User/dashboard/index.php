@@ -55,7 +55,7 @@ else { $greeting = 'Selamat malam'; }
         <h2 class="fw-bold text-dark mb-0" style="font-size: 2.2rem; letter-spacing: -0.5px;">
             <?= $greeting ?>, <span style="color: #15803d;"><?= esc($userName) ?></span>
         </h2>
-        <div class="text-muted mt-2">Pantau surat dan UMKM Anda. Hari ini <?= date('l, d F Y') ?></div>
+        <div class="text-muted mt-2">Pantau surat dan UMKM Anda. Hari ini <?= tanggal_indo('l, d F Y') ?></div>
     </div>
 </div>
 
@@ -186,7 +186,7 @@ else { $greeting = 'Selamat malam'; }
                             };
                             ?>
                             <span class="badge <?= $badgeCls ?> mb-1"><?= esc($letter['status']) ?></span>
-                            <div class="small text-muted" style="font-size: 0.7rem;"><?= date('d M Y H:i', strtotime($letter['created_at'])) ?> WITA</div>
+                            <div class="small text-muted" style="font-size: 0.7rem;"><?= tanggal_indo('d M Y H:i', strtotime($letter['created_at'])) ?> WITA</div>
                         </div>
                     </a>
                 <?php endforeach; ?>
@@ -222,7 +222,7 @@ else { $greeting = 'Selamat malam'; }
                             <div class="small text-muted"><?= esc(mb_strimwidth($notif['message'], 0, 60, '...')) ?></div>
                         </div>
                         <div class="text-end text-muted" style="font-size: 0.7rem; white-space: nowrap;">
-                            <?= date('d M H:i', strtotime($notif['created_at'])) ?>
+                            <?= tanggal_indo('d M H:i', strtotime($notif['created_at'])) ?>
                         </div>
                     </div>
                 <?php endforeach; ?>

@@ -97,7 +97,7 @@ class LetterController extends ProtectedController
                 'tipe_surat'    => $letter['tipe_surat'] ?? '-',
                 'sender_name'   => $letter['sender_name'],
                 'status'        => $letter['status'],
-                'sent_at'       => date('d M Y H:i', strtotime($letter['sent_at'])),
+                'sent_at'       => tanggal_indo('d M Y H:i', strtotime($letter['sent_at'])),
             ];
         }
 

@@ -73,7 +73,7 @@ class UmkmController extends ProtectedController
                          ->getResultArray();
 
         foreach ($list as &$item) {
-            $item['didaftarkan'] = date('d M Y', strtotime($item['created_at']));
+            $item['didaftarkan'] = tanggal_indo('d M Y', strtotime($item['created_at']));
         }
         unset($item);
 

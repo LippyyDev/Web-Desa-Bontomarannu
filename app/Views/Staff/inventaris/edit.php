@@ -56,12 +56,12 @@ function getStatusBadgeInv(string $status): string {
             </div>
             <div class="col-md-6">
                 <div class="small text-muted mb-1">Ditambahkan</div>
-                <div class="fw-semibold text-dark"><?= date('d M Y, H:i', strtotime($item['created_at'])) ?></div>
+                <div class="fw-semibold text-dark"><?= tanggal_indo('d M Y, H:i', strtotime($item['created_at'])) ?></div>
             </div>
             <?php if (!empty($item['updated_at']) && $item['updated_at'] !== $item['created_at']): ?>
             <div class="col-md-6">
                 <div class="small text-muted mb-1">Terakhir Diperbarui</div>
-                <div class="fw-semibold text-dark"><?= date('d M Y, H:i', strtotime($item['updated_at'])) ?></div>
+                <div class="fw-semibold text-dark"><?= tanggal_indo('d M Y, H:i', strtotime($item['updated_at'])) ?></div>
             </div>
             <?php endif; ?>
         </div>

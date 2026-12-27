@@ -67,6 +67,28 @@ class PdfWordController extends ProtectedController
     }
 
     /**
+     * Kirim dokumen ke browser tanpa meninggalkan salinannya di server.
+     */
+    private function kirimWord(PhpWord $phpWord, string $filename)
+    {
+        // Tanpa ini karakter seperti & dan < ditulis mentah ke XML dan berkasnya tidak bisa dibuka
+        \PhpOffice\PhpWord\Settings::setOutputEscapingEnabled(true);
+
+        $folder = WRITEPATH . 'uploads/temp/';
+        if (!is_dir($folder)) {
+            mkdir($folder, 0755, true);
+        }
+
+        // Nama acak, supaya dua ekspor yang bersamaan tidak saling menimpa
+        $sementara = $folder . bin2hex(random_bytes(8)) . '.docx';
+        IOFactory::createWriter($phpWord, 'Word2007')->save($sementara);
+        $isi = file_get_contents($sementara);
+        unlink($sementara);
+
+        return $this->response->download($filename, $isi);
+    }
+
+    /**
      * Generate Word untuk Surat Keterangan Usaha dari surat masuk
      */
     public function generateWordFromLetter($id)
@@ -261,18 +283,9 @@ class PdfWordController extends ProtectedController
             $this->generateKeteranganUsaha($section, $senderProfile, $tempatTanggalLahirSender, $tanggalSekarang, $namaKepala, $jabatanKepala, $alamatKepala, $letter);
         }
 
-        // Save file
         $filename = 'Surat_' . str_replace(' ', '_', $letter['tipe_surat']) . '_' . $letter['kode_unik'] . '.docx';
-        $filepath = WRITEPATH . 'uploads/temp/' . $filename;
-        
-        if (!is_dir(WRITEPATH . 'uploads/temp')) {
-            mkdir(WRITEPATH . 'uploads/temp', 0755, true);
-        }
 
-        $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
-        $objWriter->save($filepath);
-
-        return $this->response->download($filepath, null)->setFileName($filename);
+        return $this->kirimWord($phpWord, $filename);
     }
 
     /**
@@ -1268,18 +1281,9 @@ private function generateUndangan($section, $tanggalSekarang, $namaKepala = '', 
             $this->generateKeteranganUsaha($section, $emptyProfile, $tempatTanggalLahirKosong, $tanggalSekarang, $namaKepala, $jabatanKepala, $alamatKepala);
         }
 
-        // Save file
         $filename = 'Template_' . str_replace(' ', '_', $tipeSurat) . '.docx';
-        $filepath = WRITEPATH . 'uploads/temp/' . $filename;
-        
-        if (!is_dir(WRITEPATH . 'uploads/temp')) {
-            mkdir(WRITEPATH . 'uploads/temp', 0755, true);
-        }
 
-        $objWriter = IOFactory::createWriter($phpWord, 'Word2007');
-        $objWriter->save($filepath);
-
-        return $this->response->download($filepath, null)->setFileName($filename);
+        return $this->kirimWord($phpWord, $filename);
     }
 
 }

@@ -3,6 +3,7 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\ProtectedController;
+use App\Libraries\AccountCleanup;
 use App\Models\UserModel;
 use App\Models\UserProfileModel;
 
@@ -83,7 +84,7 @@ class AccountController extends ProtectedController
                 $isOnline = ($seconds >= 0 && $seconds <= $onlineThreshold);
                 
                 $lastSeenTs  = strtotime($lastSeenAt);
-                $lastSeenStr = date('d M Y, H:i', $lastSeenTs);
+                $lastSeenStr = tanggal_indo('d M Y, H:i', $lastSeenTs);
             }
 
             $data[] = [
@@ -92,7 +93,7 @@ class AccountController extends ProtectedController
                 'email'        => esc($user['email'] ?? '-'),
                 'role'         => esc($user['role']),
                 'status'       => esc($user['status']),
-                'created_at'   => date('d M Y', strtotime($user['created_at'])),
+                'created_at'   => tanggal_indo('d M Y', strtotime($user['created_at'])),
                 'foto_profil'  => (!empty($user['foto_profil'])) ? $user['foto_profil'] : null,
                 'is_online'    => $isOnline,
                 'last_seen_at' => $lastSeenStr,
@@ -293,10 +294,11 @@ class AccountController extends ProtectedController
         // Handle foto profil upload
         $file = $this->request->getFile('foto_profil');
         if ($file && $file->isValid()) {
-            // Tolak format .GIF
-            $extension = $file->getClientExtension();
-            if (strtolower($extension) === 'gif') {
-                return redirect()->back()->withInput()->with('error', 'Format file .GIF tidak diperbolehkan.');
+            // Aturan yang sama dengan saat membuat akun: JPG/PNG, maksimal 1 MB, isi berkas diperiksa
+            helper('upload');
+            $error = validate_image_upload($file);
+            if ($error !== null) {
+                return redirect()->back()->withInput()->with('error', 'Foto profil: ' . $error);
             }
 
             $path = FCPATH . 'uploads/profile';
@@ -345,6 +347,12 @@ class AccountController extends ProtectedController
         } catch (\Throwable $e) {
             log_message('error', 'Gagal memperbarui akun ID ' . $id . ': ' . $e->getMessage());
             return redirect()->back()->withInput()->with('error', 'Gagal memperbarui akun. Pastikan username, email, dan NIK belum digunakan akun lain.');
+        }
+
+        // Foto lama dihapus hanya kalau profil memang sudah menunjuk ke foto yang baru
+        $fotoLama = $profile['foto_profil'] ?? null;
+        if ($fotoLama && ($profileModel->find($id)['foto_profil'] ?? null) !== $fotoLama) {
+            hapus_berkas_upload($fotoLama);
         }
 
         return redirect()->back()->with('success', 'Akun diperbarui.');
@@ -406,11 +414,21 @@ class AccountController extends ProtectedController
             return redirect()->back()->with('error', 'Akun tidak ditemukan.');
         }
 
+        // Dikumpulkan sebelum akun dihapus: sesudahnya baris yang berelasi sudah tidak ada
+        $cleanup   = new AccountCleanup();
+        $milikAkun = $cleanup->kumpulkan((int) $id);
+
         try {
             $userModel->delete($id);
         } catch (\Throwable $e) {
             log_message('error', 'Gagal menghapus akun ID ' . $id . ': ' . $e->getMessage());
             return redirect()->back()->with('error', 'Gagal menghapus akun karena masih terkait dengan data lain.');
+        }
+
+        try {
+            $cleanup->bersihkan($milikAkun);
+        } catch (\Throwable $e) {
+            log_message('error', 'Akun ID ' . $id . ' terhapus, tetapi sisa datanya gagal dibersihkan: ' . $e->getMessage());
         }
 
         // Jangan back(): tombol hapus juga ada di halaman edit akun yang baru saja dihapus

@@ -96,7 +96,7 @@ class UmkmController extends ProtectedController
             } else {
                 $item['pemilik'] = 'Staff';
             }
-            $item['didaftarkan'] = date('d M Y', strtotime($item['created_at']));
+            $item['didaftarkan'] = tanggal_indo('d M Y', strtotime($item['created_at']));
         }
         unset($item);
 

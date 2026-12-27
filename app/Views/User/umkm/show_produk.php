@@ -146,12 +146,12 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="info-label">Ditambahkan</div>
-                    <div class="info-value"><?= date('d M Y', strtotime($produk['created_at'])) ?></div>
+                    <div class="info-value"><?= tanggal_indo('d M Y', strtotime($produk['created_at'])) ?></div>
                 </div>
                 <?php if ($produk['updated_at'] && $produk['updated_at'] !== $produk['created_at']): ?>
                 <div class="col-sm-6">
                     <div class="info-label">Terakhir Diperbarui</div>
-                    <div class="info-value"><?= date('d M Y', strtotime($produk['updated_at'])) ?></div>
+                    <div class="info-value"><?= tanggal_indo('d M Y', strtotime($produk['updated_at'])) ?></div>
                 </div>
                 <?php endif; ?>
             </div>

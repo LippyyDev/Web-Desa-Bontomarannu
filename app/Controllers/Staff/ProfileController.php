@@ -130,6 +130,12 @@ class ProfileController extends ProtectedController
             $profileModel->insert($data);
         }
 
+        // Foto lama dihapus hanya kalau profil memang sudah menunjuk ke foto yang baru
+        $fotoLama = $profile['foto_profil'] ?? null;
+        if ($fotoLama && ($profileModel->find($uid)['foto_profil'] ?? null) !== $fotoLama) {
+            hapus_berkas_upload($fotoLama);
+        }
+
         $userModel->update($uid, [
             'username' => $newUsername,
             'email'    => $newEmail,

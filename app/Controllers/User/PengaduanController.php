@@ -176,9 +176,9 @@ class PengaduanController extends ProtectedController
         $perihal = preg_replace('/[<>]/', '', $perihal);
         $isi     = preg_replace('/[<>]/', '', $isi);
 
-        // Nama: hanya huruf & spasi
-        if (!preg_match('/^[\p{L}\s]{1,100}$/u', $nama)) {
-            return redirect()->back()->withInput()->with('error', 'Nama tidak valid. Hanya huruf dan spasi, maksimal 100 karakter.');
+        // Nama: huruf, spasi, dan tanda yang lazim pada nama/gelar (. , ' -)
+        if (!preg_match('/^(?=.*\p{L})[\p{L}\s.,\'’‘\-]{1,100}$/u', $nama)) {
+            return redirect()->back()->withInput()->with('error', 'Nama tidak valid. Gunakan huruf, spasi, titik, koma, apostrof, atau tanda hubung (maksimal 100 karakter).');
         }
 
         // Kontak: tidak boleh kosong, maksimal 50 karakter

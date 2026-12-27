@@ -32,7 +32,7 @@
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-medium text-muted small mb-1">Ditambahkan Pada</label>
-                <div><?= date('d M Y', strtotime($item['created_at'])) ?></div>
+                <div><?= tanggal_indo('d M Y', strtotime($item['created_at'])) ?></div>
             </div>
             <div class="col-12 mt-3">
                 <label class="form-label fw-medium text-muted small mb-1">Deskripsi</label>

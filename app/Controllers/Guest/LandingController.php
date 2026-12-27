@@ -42,8 +42,16 @@ class LandingController extends BaseController
         $umkmProdukModel = new UmkmProdukModel();
         $umkmGambarModel = new UmkmProdukGambarModel();
 
-        // Ambil produk UMKM tanpa ORDER BY RAND() yang berat di tabel besar
-        $allProductIds = $umkmProdukModel->select('id')->findColumn('id') ?? [];
+        // Ambil produk UMKM tanpa ORDER BY RAND() yang berat di tabel besar.
+        // Hanya dari toko yang sudah disetujui: toko menunggu atau ditolak tidak boleh tampil.
+        $allProductIds = array_column(
+            $umkmProdukModel
+                ->select('umkm_produk.id')
+                ->join('umkm', 'umkm.id = umkm_produk.umkm_id')
+                ->where('umkm.status', 'approved')
+                ->findAll(),
+            'id'
+        );
         $randomProducts = [];
         if (!empty($allProductIds)) {
             shuffle($allProductIds);
@@ -290,8 +298,8 @@ class LandingController extends BaseController
             $data[] = [
                 'id'        => $item['id'],
                 'judul'     => $item['judul'],
-                'isi'       => strip_tags($item['isi']),
-                'tanggal'   => date('d M Y', strtotime($item['created_at'])),
+                'isi'       => teks_polos($item['isi']),
+                'tanggal'   => tanggal_indo('d M Y', strtotime($item['created_at'])),
                 'thumbnail' => !empty($item['thumbnail']) ? base_url($item['thumbnail']) : null,
             ];
         }
@@ -434,9 +442,9 @@ class LandingController extends BaseController
         $perihal = preg_replace('/[<>]/', '', $perihal);
         $isi     = preg_replace('/[<>]/', '', $isi);
 
-        // Nama: hanya huruf & spasi, maksimal 100 karakter
-        if (!preg_match('/^[\p{L}\s]{1,100}$/u', $nama)) {
-            return redirect()->back()->withInput()->with('error', 'Nama tidak valid. Hanya huruf dan spasi, maksimal 100 karakter.');
+        // Nama: huruf, spasi, dan tanda yang lazim pada nama/gelar (. , ' -), maksimal 100 karakter
+        if (!preg_match('/^(?=.*\p{L})[\p{L}\s.,\'’‘\-]{1,100}$/u', $nama)) {
+            return redirect()->back()->withInput()->with('error', 'Nama tidak valid. Gunakan huruf, spasi, titik, koma, apostrof, atau tanda hubung (maksimal 100 karakter).');
         }
 
         // Kontak: tidak boleh kosong, maksimal 50 karakter
@@ -614,7 +622,7 @@ class LandingController extends BaseController
                     'id'           => $album['id'],
                     'nama_album'   => $album['nama_album'],
                     'deskripsi'    => $album['deskripsi'] ?? '',
-                    'tanggal_waktu'=> date('d M Y', strtotime($album['tanggal_waktu'])),
+                    'tanggal_waktu'=> tanggal_indo('d M Y', strtotime($album['tanggal_waktu'])),
                     'cover_url'    => $coverPath,
                 ];
             }
@@ -729,8 +737,8 @@ class LandingController extends BaseController
             $data[] = [
                 'id'            => $item['id'],
                 'judul'         => $item['judul'],
-                'isi'           => strip_tags($item['isi']),
-                'tanggal_waktu' => date('d M Y', strtotime($item['tanggal_waktu'])),
+                'isi'           => teks_polos($item['isi']),
+                'tanggal_waktu' => tanggal_indo('d M Y', strtotime($item['tanggal_waktu'])),
                 'thumbnail'     => !empty($item['thumbnail']) ? base_url($item['thumbnail']) : null,
             ];
         }

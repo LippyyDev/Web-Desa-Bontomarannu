@@ -30,7 +30,7 @@ class DashboardController extends ProtectedController
 
         for ($i = 5; $i >= 0; $i--) {
             $monthKey = date('Y-m', strtotime("-$i months"));
-            $chartLabels[] = date('M Y', strtotime("-$i months"));
+            $chartLabels[] = tanggal_indo('M Y', strtotime("-$i months"));
             $chartSent[$monthKey]      = 0;
             $chartDecided[$monthKey]   = 0;
             $chartPengaduan[$monthKey] = 0;

@@ -50,7 +50,7 @@
                 <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
                 <input type="text" class="form-control" name="nama" required
                        maxlength="100"
-                       oninput="this.value = this.value.replace(/[^a-zA-ZÀ-öø-ÿ\s]/g, '')"
+                       oninput="this.value = this.value.replace(/[^a-zA-ZÀ-öø-ÿ\s.,'’‘\-]/g, '')"
                        value="<?= old('nama_lengkap', esc($profile['nama_lengkap'] ?? '')) ?>">
             </div>
 

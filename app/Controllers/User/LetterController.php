@@ -92,7 +92,7 @@ class LetterController extends ProtectedController
                 'judul_perihal' => $letter['judul_perihal'],
                 'tipe_surat'    => $letter['tipe_surat'],
                 'status'        => $letter['status'],
-                'sent_at'       => date('d M Y H:i', strtotime($letter['sent_at'])),
+                'sent_at'       => tanggal_indo('d M Y H:i', strtotime($letter['sent_at'])),
             ];
         }
 

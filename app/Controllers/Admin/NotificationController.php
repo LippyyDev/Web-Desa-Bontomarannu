@@ -40,7 +40,7 @@ class NotificationController extends ProtectedController
         }
         
         foreach ($notifications as &$notif) {
-            $notif['created_at_formatted'] = date('d M Y H:i', strtotime($notif['created_at']));
+            $notif['created_at_formatted'] = tanggal_indo('d M Y H:i', strtotime($notif['created_at']));
             $notif['action_url'] = null;
             $notif['action_label'] = '';
         }

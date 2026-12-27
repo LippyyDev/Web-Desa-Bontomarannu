@@ -92,7 +92,7 @@
                 <div class="d-flex align-items-center gap-3 text-muted mb-4 pb-3 border-bottom">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-calendar-event text-success"></i>
-                        <span><?= date('d F Y', strtotime($album['tanggal_waktu'])) ?></span>
+                        <span><?= tanggal_indo('d F Y', strtotime($album['tanggal_waktu'])) ?></span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-person-circle text-success"></i>

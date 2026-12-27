@@ -372,3 +372,22 @@ if (!function_exists('youtube_embed_url')) {
         return preg_match('/^[a-zA-Z0-9_\-]{1,20}$/', $id) ? 'https://www.youtube.com/embed/' . $id : '';
     }
 }
+
+if (!function_exists('hapus_berkas_upload')) {
+    /**
+     * Hapus satu berkas unggahan. Hanya path di dalam uploads/ yang disentuh,
+     * sehingga gambar bawaan di assets/ tidak mungkin ikut terhapus.
+     */
+    function hapus_berkas_upload(?string $relativePath): void
+    {
+        $relativePath = ltrim((string) $relativePath, '/');
+        if (!str_starts_with($relativePath, 'uploads/') || str_contains($relativePath, '..')) {
+            return;
+        }
+
+        $file = FCPATH . $relativePath;
+        if (is_file($file)) {
+            @unlink($file);
+        }
+    }
+}

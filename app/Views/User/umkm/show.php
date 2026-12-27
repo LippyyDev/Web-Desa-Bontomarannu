@@ -88,12 +88,12 @@
                     </div>
                     <div class="col-md-6">
                         <div class="small text-muted mb-1">Didaftarkan Pada</div>
-                        <div class="fw-semibold text-dark"><?= date('d M Y H:i', strtotime($umkm['created_at'])) ?></div>
+                        <div class="fw-semibold text-dark"><?= tanggal_indo('d M Y H:i', strtotime($umkm['created_at'])) ?></div>
                     </div>
                     <?php if ($umkm['approved_at']): ?>
                     <div class="col-md-6">
                         <div class="small text-muted mb-1">Diproses Pada</div>
-                        <div class="fw-semibold text-dark"><?= date('d M Y H:i', strtotime($umkm['approved_at'])) ?></div>
+                        <div class="fw-semibold text-dark"><?= tanggal_indo('d M Y H:i', strtotime($umkm['approved_at'])) ?></div>
                     </div>
                     <?php endif; ?>
                     <div class="col-12">
