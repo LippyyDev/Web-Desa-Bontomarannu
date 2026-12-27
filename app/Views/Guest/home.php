@@ -54,7 +54,7 @@ $heroImages = [
     <div class="container position-relative flex-grow-1 d-flex flex-column justify-content-center align-items-center text-center z-2">
         <div class="hero-content">
             <span class="hero-kicker-new">SELAMAT DATANG DI WEBSITE</span>
-            <h1 class="hero-title-new">Desa<br>Bonto Marannus<br><span style="font-size: 0.45em; font-weight: 600; opacity: 0.9; position: relative; top: -0.5em;">Kabupaten Bantaeng</span></h1>
+            <h1 class="hero-title-new">Desa<br>Bonto Marannu<br><span style="font-size: 0.45em; font-weight: 600; opacity: 0.9; position: relative; top: -0.5em;">Kabupaten Bantaeng</span></h1>
             <p class="hero-subtitle-new">Informasi layanan, berita, dan dokumentasi kegiatan Desa Bonto Marannu.</p>
             <a href="#about" class="btn btn-hero-glass">Mulai Jelajah</a>
         </div>
